@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Granite &amp; Glide — Curling</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">
+    <span class="brand-stone" aria-hidden="true"></span>
+    <div>
+      <h1>Granite &amp; Glide</h1>
+      <p>Club curling: draw, guard, take out — and sweep like you mean it.</p>
+    </div>
+  </div>
+  <div class="top-controls">
+    <label>Ends
+      <select id="endsSel">
+        <option value="4">4</option>
+        <option value="6" selected>6</option>
+        <option value="8">8</option>
+        <option value="10">10</option>
+      </select>
+    </label>
+    <label>CPU skip
+      <select id="diffSel">
+        <option value="club" selected>Club</option>
+        <option value="pro">Pro</option>
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" id="guideChk" checked> Aim guide</label>
+    <button id="muteBtn" type="button" title="Sound on/off (M)">Sound: on</button>
+    <button id="newMatchBtn" type="button" class="primary">New match</button>
+  </div>
+</header>
+
+<main>
+  <canvas id="rink" width="1280" height="540" aria-label="Curling sheet"></canvas>
+
+  <section id="controls" aria-label="Shot controls">
+    <div id="msg" role="status">Welcome to the club. You throw red and hold the hammer in end 1 — aim with the mouse, set your weight, and deliver.</div>
+    <div class="control-row">
+      <div class="curl-group" role="group" aria-label="Curl direction">
+        <span class="ctl-label">Curl</span>
+        <button id="curlL" type="button" title="Bend toward the top of the sheet (Q)">&#8634; Top</button>
+        <button id="curlN" type="button" title="No rotation">Straight</button>
+        <button id="curlR" type="button" title="Bend toward the bottom of the sheet (E)">Bottom &#8635;</button>
+      </div>
+      <div class="power-group">
+        <span class="ctl-label">Weight <strong id="powerVal">49%</strong></span>
+        <div class="power-wrap">
+          <input id="power" type="range" min="5" max="100" step="0.25" value="49.3"
+                 aria-label="Delivery weight">
+          <span class="draw-tick" title="Draw weight to the button"></span>
+        </div>
+        <span class="power-hints"><span>guard</span><span>draw</span><span>takeout</span></span>
+      </div>
+      <div class="angle-group">
+        <span class="ctl-label">Line</span>
+        <strong id="angleVal">0.0&deg;</strong>
+      </div>
+      <div class="sweep-group">
+        <span class="ctl-label">Sweep</span>
+        <div class="sweep-meter"><div id="sweepFill"></div></div>
+      </div>
+      <button id="deliverBtn" type="button" class="deliver">Deliver &#9654;</button>
+    </div>
+    <p id="help">
+      <strong>Mouse</strong> aims &middot; <strong>A/D</strong> fine line &middot;
+      <strong>W/S</strong> weight &middot; <strong>Q/E</strong> curl &middot;
+      <strong>Space</strong> deliver &middot; while your stone runs, hold
+      <strong>Shift</strong> and scrub the mouse (or hold the mouse button and shake it)
+      to sweep: sweeping makes the stone run farther and hold its line.
+      Eight stones a side each end; closest to the button scores.
+    </p>
+  </section>
+</main>
+
+<script src="physics.js"></script>
+<script src="ai.js"></script>
+<script src="audio.js"></script>
+<script src="render.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
